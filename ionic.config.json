@@ -1,0 +1,7 @@
+{
+  "name": "gestion-films",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
