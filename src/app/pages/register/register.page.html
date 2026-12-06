@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Créer un compte MovieMatch</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="register-container">
+
+    <h1>Bienvenue sur MovieMatch 🎬</h1>
+    <p>Crée ton compte pour découvrir tes compatibilités cinématographiques.</p>
+
+    <ion-item>
+      <ion-input
+        label="Prénom"
+        labelPlacement="floating"
+        [(ngModel)]="firstName">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Nom"
+        labelPlacement="floating"
+        [(ngModel)]="lastName">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Âge"
+        labelPlacement="floating"
+        [(ngModel)]="age">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="email"
+        label="Adresse e-mail"
+        labelPlacement="floating"
+        [(ngModel)]="email">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="password"
+        label="Mot de passe"
+        labelPlacement="floating"
+        [(ngModel)]="password">
+      </ion-input>
+    </ion-item>
+
+    @if (errorMessage) {
+      <ion-text color="danger">
+        <p>{{ errorMessage }}</p>
+      </ion-text>
+    }
+
+    @if (successMessage) {
+      <ion-text color="success">
+        <p>{{ successMessage }}</p>
+      </ion-text>
+    }
+
+    <ion-button
+      expand="block"
+      type="button"
+      [disabled]="isLoading"
+      (click)="register()">
+
+      {{ isLoading ? 'Création en cours...' : 'Créer mon compte' }}
+
+    </ion-button>
+
+  </div>
+</ion-content>
