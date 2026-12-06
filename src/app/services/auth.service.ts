@@ -5,12 +5,14 @@ import {
   signInWithEmailAndPassword,
   signOut,
   // eslint-disable-next-line @typescript-eslint/consistent-type-imports
-  User
+  User,
+  onAuthStateChanged,
 } from 'firebase/auth';
 import {
   doc,
   setDoc,
-  serverTimestamp
+  serverTimestamp,
+  
 } from 'firebase/firestore';
 
 import { FirebaseService } from './firebase.service';
@@ -53,7 +55,17 @@ export class AuthService {
 
     return user;
   }
-
+  waitForAuth(): Promise<User | null> {
+  return new Promise((resolve) => {
+    const unsubscribe = onAuthStateChanged(
+      this.firebase.auth,
+      (user) => {
+        unsubscribe();
+        resolve(user);
+      }
+    );
+  });
+}
   // LOGIN
   async login(email: string, password: string): Promise<User> {
 
@@ -65,6 +77,9 @@ export class AuthService {
 
     return credential.user;
   }
+  getCurrentUser() {
+    return this.firebase.auth.currentUser;
+}
 
   // LOGOUT
   async logout(): Promise<void> {
