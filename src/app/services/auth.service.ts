@@ -4,6 +4,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
+  // eslint-disable-next-line @typescript-eslint/consistent-type-imports
   User
 } from 'firebase/auth';
 import {
