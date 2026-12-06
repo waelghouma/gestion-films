@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
+import { ToastController,
   IonHeader,
   IonToolbar,
   IonTitle,
@@ -9,8 +9,9 @@ import {
   IonItem,
   IonInput,
   IonButton,
-  IonText
-} from '@ionic/angular';
+  IonText,
+ } from '@ionic/angular';
+
 
 import { AuthService } from '../../services/auth.service';
 
@@ -34,6 +35,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class RegisterPage {
   private readonly authService = inject(AuthService);
+  private toastController = inject(ToastController);
 
   firstName = '';
   lastName = '';
@@ -74,17 +76,28 @@ export class RegisterPage {
       );
 
       this.successMessage = 'Compte créé avec succès !';
+      await this.showToast('Bienvenue sur MovieMatch ! 🎬', 'success');
     } catch (error: any) {
-      this.errorMessage =
-        error.code === 'auth/email-already-in-use'
-          ? 'Cette adresse e-mail est déjà utilisée.'
-          : error.code === 'auth/invalid-email'
-          ? 'Adresse e-mail invalide.'
-          : 'Une erreur est survenue. Vérifiez Firebase et votre connexion.';
+        console.error('FIREBASE ERROR:', error);
+        console.error('ERROR CODE:', error.code);
+        console.error('ERROR MESSAGE:', error.message);
 
-      console.error(error);
-    } finally {
+        this.errorMessage = `${error.code || 'unknown'}: ${error.message || 'Unknown error'}`;
+
+        await this.showToast(this.errorMessage, 'danger');
+} finally {
       this.isLoading = false;
     }
   }
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  async showToast(message: string, color: string) {
+  const toast = await this.toastController.create({
+    message: message,
+    duration: 3000,
+    position: 'top',
+    color: color
+  });
+
+  await toast.present();
+}
 }
