@@ -1,20 +1,15 @@
+import { AppNavComponent } from '../../shared/app-nav.component';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 
 import {
-  IonButtons,
   IonHeader,
   IonToolbar,
   IonTitle,
   IonContent,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
   IonButton,
-  IonText,
   ToastController,
 } from '@ionic/angular';
 
@@ -27,19 +22,13 @@ import { UserService, UserProfile } from '../../services/user.service';
   styleUrls: ['./profile.page.scss'],
   standalone: true,
   imports: [
+    AppNavComponent,
     CommonModule,
     IonHeader,
     IonToolbar,
     IonTitle,
     IonContent,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardContent,
     IonButton,
-    IonText,
-    RouterLink,
-    IonButtons,
   ],
 })
 export class ProfilePage implements OnInit {

@@ -5,14 +5,9 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 
 import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
   IonContent,
-  IonItem,
   IonInput,
   IonButton,
-  IonText
 } from '@ionic/angular';
 
 import { ToastController } from '@ionic/angular';
@@ -30,14 +25,9 @@ import { FirebaseService } from '../../services/firebase.service';
   imports: [
     CommonModule,
     FormsModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
-    IonItem,
     IonInput,
     IonButton,
-    IonText,
     RouterLink
   ]
 })

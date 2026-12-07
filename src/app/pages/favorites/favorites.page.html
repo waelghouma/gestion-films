@@ -1,101 +1,56 @@
-
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>My Favorites ❤️</ion-title>
-
-    <ion-buttons slot="end">
-      <ion-button routerLink="/movies">
-        🎬
-      </ion-button>
-
-      <ion-button routerLink="/profile">
-        👤
-      </ion-button>
-      <ion-button routerLink="/matches">
-  💕 Matches
-</ion-button>
-    </ion-buttons>
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="brand">Movie<span>Match</span></ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page">
+    <div class="page-heading">
+      <h1>Favorites</h1>
+      <p>Your personal movie collection.</p>
+    </div>
 
-  <div class="page-heading">
-    <h1>My Favorite Movies</h1>
-    <p>Your personal movie collection.</p>
+    @if (isLoading) {
+      <div class="state"><ion-spinner name="crescent"></ion-spinner><p>Loading your favorites...</p></div>
+    } @else if (errorMessage) {
+      <div class="state">
+        <div class="state-icon">⚠️</div>
+        <p>{{ errorMessage }}</p>
+        <ion-button (click)="loadFavorites()">Try again</ion-button>
+      </div>
+    } @else if (movies.length === 0) {
+      <div class="state">
+        <div class="state-icon">💔</div>
+        <h2>No favorites yet</h2>
+        <p>Head to Discover and tap the heart on movies you love.</p>
+        <ion-button routerLink="/movies">Discover movies</ion-button>
+      </div>
+    } @else {
+      <div class="movies-grid">
+        @for (movie of movies; track movie.id) {
+          <article class="movie-card">
+            <div class="poster-wrap">
+              <img [src]="movie.posterBase64" [alt]="movie.title" class="movie-poster" />
+              <span class="genre-pill">{{ movie.genre }}</span>
+              <button
+                type="button"
+                class="fav-btn active"
+                aria-label="Remove from favorites"
+                (click)="removeFavorite(movie.id)">
+                <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>
+              </button>
+            </div>
+            <div class="movie-body">
+              <h2>{{ movie.title }}</h2>
+              <p class="movie-info">{{ movie.releaseYear }}</p>
+              <p class="movie-description">{{ movie.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    }
   </div>
-
-  @if (isLoading) {
-
-    <div class="message">
-      <p>Loading your favorites...</p>
-    </div>
-
-  } @else if (errorMessage) {
-
-    <div class="message">
-      <ion-text color="danger">
-        {{ errorMessage }}
-      </ion-text>
-
-      <ion-button (click)="loadFavorites()">
-        Try again
-      </ion-button>
-    </div>
-
-  } @else if (movies.length === 0) {
-
-    <div class="empty-state">
-      <div class="empty-icon">💔</div>
-      <h2>No favorites yet</h2>
-      <p>Go to Discover Movies and add your first favorite!</p>
-    </div>
-
-  } @else {
-
-    <div class="movies-grid">
-
-      @for (movie of movies; track movie.id) {
-
-        <ion-card class="movie-card">
-
-          <img
-            [src]="movie.posterBase64"
-            [alt]="movie.title"
-            class="movie-poster"
-          />
-
-          <ion-card-content>
-
-            <h2>{{ movie.title }}</h2>
-
-            <p class="movie-info">
-              {{ movie.genre }} · {{ movie.releaseYear }}
-            </p>
-
-            <p class="movie-description">
-              {{ movie.description }}
-            </p>
-
-            <ion-button
-              expand="block"
-              color="danger"
-              fill="outline"
-              size="small"
-              (click)="removeFavorite(movie.id)">
-
-              ❤️ Remove from favorites
-
-            </ion-button>
-
-          </ion-card-content>
-
-        </ion-card>
-
-      }
-
-    </div>
-
-  }
-
 </ion-content>
+
+<app-nav />

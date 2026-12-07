@@ -1,74 +1,74 @@
-
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>MovieMatch ❤️</ion-title>
-
-    <ion-buttons slot="end">
-      <ion-button routerLink="/movies">🎬</ion-button>
-      <ion-button routerLink="/favorites">❤️</ion-button>
-      <ion-button routerLink="/profile">👤</ion-button>
-    </ion-buttons>
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="brand">Movie<span>Match</span></ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-
-  <div class="page-heading">
-    <h1>Your Movie Matches ❤️</h1>
-    <p>Discover people who share your movie taste!</p>
-  </div>
-
-  @if (isLoading) {
-    <div class="loading">
-      <ion-spinner name="crescent"></ion-spinner>
-      <p>Finding your movie matches...</p>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page">
+    <div class="page-heading">
+      <h1>Matches</h1>
+      <p>People who share your movie taste.</p>
     </div>
-  }
 
-  @if (!isLoading && errorMessage) {
-    <div class="empty-state">
-      <p>{{ errorMessage }}</p>
-      <ion-button (click)="loadMatches()">
-        Try again
-      </ion-button>
-    </div>
-  }
-
-  @if (!isLoading && !errorMessage && matches.length === 0) {
-    <div class="empty-state">
-      <h2>🎬 No matches yet!</h2>
-      <p>
-        Add more movies to your favorites and invite your friends
-        to join MovieMatch.
-      </p>
-    </div>
-  }
-
-  @if (!isLoading && matches.length > 0) {
-    <h2>{{ matches.length }} compatible users found!</h2>
-
-    @for (match of matches; track match.userId) {
-      <ion-card>
-        <ion-card-header>
-          <ion-card-title>
-            {{ match.displayName }}
-          </ion-card-title>
-
-          <ion-badge color="success">
-            {{ match.score }}% compatible
-          </ion-badge>
-        </ion-card-header>
-
-        <ion-card-content>
-
-          <p>🎬 Favorite movies: {{ match.sharedMovies }}%</p>
-          <p>🎭 Genres: {{ match.sharedGenres }}%</p>
-          <p>⭐ Actors: {{ match.sharedActors }}%</p>
-          <p>📅 Release years: {{ match.yearSimilarity }}%</p>
-
-        </ion-card-content>
-      </ion-card>
+    @if (isLoading) {
+      <div class="state"><ion-spinner name="crescent"></ion-spinner><p>Finding your movie matches...</p></div>
     }
-  }
 
+    @if (!isLoading && errorMessage) {
+      <div class="state">
+        <div class="state-icon">⚠️</div>
+        <p>{{ errorMessage }}</p>
+        <ion-button (click)="loadMatches()">Try again</ion-button>
+      </div>
+    }
+
+    @if (!isLoading && !errorMessage && matches.length === 0) {
+      <div class="state">
+        <div class="state-icon">🎬</div>
+        <h2>No matches yet</h2>
+        <p>Add more movies to your favorites and invite friends to join MovieMatch.</p>
+      </div>
+    }
+
+    @if (!isLoading && matches.length > 0) {
+      <p class="count">{{ matches.length }} compatible user(s) found</p>
+
+      <div class="matches-list">
+        @for (match of matches; track match.userId) {
+          <article class="match-card">
+            <header>
+              <div class="avatar">{{ match.displayName.charAt(0).toUpperCase() }}</div>
+              <div class="who">
+                <h2>{{ match.displayName }}</h2>
+                <span>Movie compatibility</span>
+              </div>
+              <div class="ring" [style.--score]="match.score">
+                <b>{{ match.score }}%</b>
+              </div>
+            </header>
+
+            <div class="stat">
+              <div class="label"><span>🎬 Favorite movies</span><b>{{ match.sharedMovies }}%</b></div>
+              <div class="bar"><i [style.width.%]="match.sharedMovies"></i></div>
+            </div>
+            <div class="stat">
+              <div class="label"><span>🎭 Genres</span><b>{{ match.sharedGenres }}%</b></div>
+              <div class="bar"><i [style.width.%]="match.sharedGenres"></i></div>
+            </div>
+            <div class="stat">
+              <div class="label"><span>⭐ Actors</span><b>{{ match.sharedActors }}%</b></div>
+              <div class="bar"><i [style.width.%]="match.sharedActors"></i></div>
+            </div>
+            <div class="stat">
+              <div class="label"><span>📅 Release years</span><b>{{ match.yearSimilarity }}%</b></div>
+              <div class="bar"><i [style.width.%]="match.yearSimilarity"></i></div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
 </ion-content>
+
+<app-nav />

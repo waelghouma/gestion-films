@@ -1,6 +1,6 @@
 
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import {
@@ -8,17 +8,11 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
-  IonItem,
   IonInput,
   IonTextarea,
   IonSelect,
   IonSelectOption,
   IonButton,
-  IonText,
   IonBadge,
   IonSpinner
 } from '@ionic/angular';
@@ -44,17 +38,11 @@ import { AuthService } from '../../services/auth.service';
     IonToolbar,
     IonTitle,
     IonContent,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardContent,
-    IonItem,
     IonInput,
     IonTextarea,
     IonSelect,
     IonSelectOption,
     IonButton,
-    IonText,
     IonBadge,
     IonSpinner
   ]
@@ -66,6 +54,7 @@ export class AdminPage implements OnInit {
   private authService = inject(AuthService);
   private toastController = inject(ToastController);
   private cdr = inject(ChangeDetectorRef);
+  private ngZone = inject(NgZone);
 
   // Movie form
   title = '';
@@ -183,52 +172,55 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
   // =========================
 
   async onPosterSelected(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
 
-    if (!file) return;
+  if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      await this.showToast('Veuillez choisir une image.', 'warning');
-      input.value = '';
-      return;
-    }
+  if (!file.type.startsWith('image/')) {
+    await this.showToast('Veuillez choisir une image.', 'warning');
+    input.value = '';
+    return;
+  }
 
-    if (file.size > 10 * 1024 * 1024) {
+  if (file.size > 10 * 1024 * 1024) {
+    await this.showToast(
+      'Image trop volumineuse (10 Mo maximum).',
+      'warning'
+    );
+    input.value = '';
+    return;
+  }
+
+  try {
+    const compressedImage = await this.compressImage(file);
+
+    if (compressedImage.length > 350000) {
       await this.showToast(
-        'Image trop volumineuse (10 Mo maximum).',
+        'Image trop volumineuse après compression. Choisissez une autre image.',
         'warning'
       );
       input.value = '';
       return;
     }
 
-    try {
-      const compressedImage = await this.compressImage(file);
-
-      if (compressedImage.length > 350000) {
-        await this.showToast(
-          'Image trop volumineuse après compression. Choisissez une autre image.',
-          'warning'
-        );
-        input.value = '';
-        return;
-      }
-
+    this.ngZone.run(() => {
       this.posterBase64 = compressedImage;
       this.posterPreview = compressedImage;
+      this.cdr.detectChanges();
+    });
 
-      await this.showToast('Affiche sélectionnée !', 'success');
+    await this.showToast('Affiche sélectionnée !', 'success');
 
-    } catch (error) {
-      console.error('POSTER ERROR:', error);
+  } catch (error) {
+    console.error('POSTER ERROR:', error);
 
-      await this.showToast(
-        'Impossible de traiter cette image.',
-        'danger'
-      );
-    }
+    await this.showToast(
+      'Impossible de traiter cette image.',
+      'danger'
+    );
   }
+}
 
   private async compressImage(file: File): Promise<string> {
 
@@ -354,14 +346,25 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
   }
 
   resetForm(): void {
-    this.title = '';
-    this.description = '';
-    this.genre = '';
-    this.releaseYear = null;
-    this.actors = '';
-    this.posterBase64 = '';
-    this.posterPreview = '';
+  this.title = '';
+  this.description = '';
+  this.genre = '';
+  this.releaseYear = null;
+  this.actors = '';
+
+  this.posterBase64 = '';
+  this.posterPreview = '';
+
+  const posterInput = document.getElementById(
+    'posterInput'
+  ) as HTMLInputElement | null;
+
+  if (posterInput) {
+    posterInput.value = '';
   }
+
+  this.cdr.detectChanges();
+}
 
   // =========================
   // TOAST

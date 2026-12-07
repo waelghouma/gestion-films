@@ -1,20 +1,13 @@
+import { AppNavComponent } from '../../shared/app-nav.component';
 
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
-import { RouterLink } from '@angular/router';
-
 import {
   IonHeader,
   IonToolbar,
   IonTitle,
   IonContent,
-  IonButtons,
   IonButton,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
-  IonBadge,
   IonSpinner
 } from '@ionic/angular';
 
@@ -30,19 +23,13 @@ import {
   styleUrls: ['./matches.page.scss'],
   standalone: true,
   imports: [
+    AppNavComponent,
     CommonModule,
-    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,
     IonContent,
-    IonButtons,
     IonButton,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardContent,
-    IonBadge,
     IonSpinner
   ]
 })

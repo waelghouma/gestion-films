@@ -1,46 +1,32 @@
+@use '../../shared/tokens' as *;
 
-.page-heading {
-  text-align: center;
-  margin: 25px 0;
+@include page;
+@include state;
 
-  h1 {
-    font-size: 26px;
-    font-weight: bold;
-  }
+.page { position: relative; min-height: 100%; @include glow; }
+.page-heading { @include heading; }
+.brand { font-weight: 800; letter-spacing: -0.02em; span { background: $gradient; -webkit-background-clip: text; background-clip: text; color: transparent; } }
 
-  p {
-    color: var(--ion-color-medium);
-  }
+.count { position: relative; z-index: 1; margin: 0 4px 14px; color: $text-dim; font-size: 14px; }
+
+.matches-list {
+  position: relative; z-index: 1; display: grid; gap: 16px;
+  max-width: 640px; margin: 0 auto; padding-bottom: 110px;
 }
-
-.loading,
-.empty-state {
-  text-align: center;
-  margin-top: 60px;
-  padding: 20px;
+.match-card { @include panel; padding: 18px; }
+.match-card header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.avatar {
+  width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+  font-weight: 800; font-size: 20px; color: #fff; background: $gradient; flex-shrink: 0;
 }
-
-.loading ion-spinner {
-  width: 40px;
-  height: 40px;
+.who { flex: 1; min-width: 0; h2 { margin: 0; font-size: 18px; font-weight: 700; } span { font-size: 12px; color: $text-dim; } }
+.ring {
+  --score: 0;
+  width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: conic-gradient($accent-b calc(var(--score) * 1%), $surface-2 0);
+  &::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: $surface; }
+  b { position: relative; font-size: 14px; font-weight: 800; }
 }
-
-ion-card {
-  border-radius: 15px;
-  margin-bottom: 18px;
-}
-
-ion-card-title {
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-ion-badge {
-  font-size: 14px;
-  padding: 8px 12px;
-}
-
-ion-card-content p {
-  margin: 12px 0;
-  font-size: 15px;
-}
+.stat { margin-top: 12px; }
+.label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; span { color: $text-dim; } b { font-weight: 700; } }
+.bar { height: 6px; border-radius: 999px; background: $surface-2; overflow: hidden; i { display: block; height: 100%; border-radius: inherit; background: $gradient; transition: width 0.6s ease; } }

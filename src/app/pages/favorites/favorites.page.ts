@@ -1,3 +1,4 @@
+import { AppNavComponent } from '../../shared/app-nav.component';
 
 import { CommonModule } from '@angular/common';
 import {
@@ -7,18 +8,12 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonButtons } from '@ionic/angular';
-
-
 import {
-  IonHeader,
+  IonHeader, IonSpinner,
   IonToolbar,
   IonTitle,
   IonContent,
-  IonCard,
-  IonCardContent,
   IonButton,
-  IonText,
   
 
 } from '@ionic/angular';
@@ -34,17 +29,15 @@ import { Movie } from '../../models/movie.model';
   styleUrls: ['./favorites.page.scss'],
   standalone: true,
   imports: [
+    AppNavComponent,
+    IonSpinner,
     CommonModule,
     IonHeader,
     IonToolbar,
     IonTitle,
     IonContent,
-    IonCard,
-    IonCardContent,
     IonButton,
-    IonText,
     RouterLink,
-    IonButtons
   ]
 })
 export class FavoritesPage implements OnInit {

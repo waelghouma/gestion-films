@@ -1,27 +1,5 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
-}
+@use '../shared/tokens' as *;
+ion-content { --background: #{$bg}; --color: #{$text}; }
+#container { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: $font; @include glow;
+  h1 { position: relative; margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; span { background: $gradient; -webkit-background-clip: text; background-clip: text; color: transparent; } }
+  p { position: relative; color: $text-dim; margin: 8px 0 0; } }

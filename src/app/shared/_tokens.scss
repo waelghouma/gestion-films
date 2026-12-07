@@ -1,0 +1,147 @@
+// MovieMatch design tokens + mixins (import with: @use '../../shared/tokens' as *;)
+$bg: #0b0b12;
+$surface: #14141f;
+$surface-2: #1c1c2b;
+$border: rgba(255, 255, 255, 0.08);
+$text: #f4f4f8;
+$text-dim: #9a9ab0;
+$accent-a: #7c5cff;
+$accent-b: #ff4d8d;
+$success: #2dd4a0;
+$danger: #ff5d6c;
+$gradient: linear-gradient(135deg, $accent-a, $accent-b);
+$font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+@mixin page {
+  ion-content {
+    --background: #{$bg};
+    --color: #{$text};
+    font-family: $font;
+  }
+  ion-header ion-toolbar {
+    --background: rgba(11, 11, 18, 0.72);
+    --color: #{$text};
+    --border-width: 0;
+    backdrop-filter: blur(18px);
+  }
+  ion-header { box-shadow: none; &::after { display: none; } }
+}
+
+@mixin glow {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 340px;
+    background: radial-gradient(60% 60% at 30% 30%, rgba($accent-a, 0.35), transparent 70%),
+      radial-gradient(50% 50% at 75% 20%, rgba($accent-b, 0.25), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+@mixin heading {
+  position: relative;
+  z-index: 1;
+  padding: 8px 4px 20px;
+  h1 { margin: 0 0 6px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0; color: $text-dim; font-size: 15px; }
+}
+
+@mixin panel {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+@mixin primary-button {
+  --background: #{$accent-a};
+  --background-activated: #{$accent-b};
+  --border-radius: 14px;
+  --box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35);
+  height: 50px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  background-image: $gradient;
+  border-radius: 14px;
+}
+
+@mixin field {
+  ion-input, ion-textarea, ion-select {
+    --background: #{$surface-2};
+    --color: #{$text};
+    --placeholder-color: #{$text-dim};
+    --border-color: #{$border};
+    --border-radius: 14px;
+    --highlight-color-focused: #{$accent-a};
+    margin-bottom: 14px;
+    color: $text;
+  }
+}
+
+@mixin movie-grid {
+  .movies-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 110px;
+  }
+  @media (min-width: 700px) { .movies-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+  @media (min-width: 1000px) { .movies-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .movie-card {
+    @include panel;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+    &:active { transform: scale(0.98); }
+  }
+  .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: $surface-2; }
+  .movie-poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-wrap::after {
+    content: ''; position: absolute; inset: auto 0 0 0; height: 45%;
+    background: linear-gradient(to top, rgba(20, 20, 31, 0.95), transparent);
+  }
+  .genre-pill {
+    position: absolute; left: 10px; bottom: 10px; z-index: 2;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); color: $text;
+  }
+  .fav-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; color: #fff;
+    background: rgba(11, 11, 18, 0.55); backdrop-filter: blur(10px);
+    transition: transform 0.15s ease, background 0.2s;
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+    &:active { transform: scale(0.88); }
+    &.active { background: $gradient; svg { fill: currentColor; } }
+  }
+  .movie-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .movie-body h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .movie-info { margin: 0; font-size: 12px; font-weight: 600; color: $accent-b; }
+  .movie-description {
+    margin: 0; font-size: 13px; line-height: 1.45; color: $text-dim;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .movie-actors { margin: 0; font-size: 12px; color: $text-dim; opacity: 0.8; }
+}
+
+@mixin state {
+  .state {
+    position: relative; z-index: 1; text-align: center; margin: 60px auto; max-width: 340px;
+    color: $text-dim;
+    .state-icon { font-size: 52px; margin-bottom: 8px; }
+    h2 { color: $text; font-weight: 700; margin: 0 0 6px; }
+    p { margin: 0 0 16px; }
+    ion-spinner { --color: #{$accent-b}; width: 36px; height: 36px; margin-bottom: 10px; }
+    ion-button { --background: #{$accent-a}; --border-radius: 12px; text-transform: none; font-weight: 600; }
+  }
+}

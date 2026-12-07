@@ -1,79 +1,36 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Créer un compte MovieMatch</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="auth">
+    <div class="auth-card">
+      <div class="logo">🍿</div>
+      <h1>Join Movie<span>Match</span></h1>
+      <p class="tagline">Crée ton compte pour découvrir tes compatibilités cinématographiques.</p>
 
-<ion-content class="ion-padding">
-  <div class="register-container">
+      <div class="row">
+        <ion-input fill="outline" label="Prénom" labelPlacement="floating" [(ngModel)]="firstName"></ion-input>
+        <ion-input fill="outline" label="Nom" labelPlacement="floating" [(ngModel)]="lastName"></ion-input>
+      </div>
 
-    <h1>Bienvenue sur MovieMatch 🎬</h1>
-    <p>Crée ton compte pour découvrir tes compatibilités cinématographiques.</p>
+      <ion-input type="number" fill="outline" label="Âge" labelPlacement="floating" [(ngModel)]="age"></ion-input>
 
-    <ion-item>
-      <ion-input
-        label="Prénom"
-        labelPlacement="floating"
-        [(ngModel)]="firstName">
-      </ion-input>
-    </ion-item>
+      <ion-input type="email" fill="outline" label="Adresse e-mail" labelPlacement="floating" autocomplete="email" [(ngModel)]="email"></ion-input>
 
-    <ion-item>
-      <ion-input
-        label="Nom"
-        labelPlacement="floating"
-        [(ngModel)]="lastName">
-      </ion-input>
-    </ion-item>
+      <ion-input type="password" fill="outline" label="Mot de passe" labelPlacement="floating" autocomplete="new-password" [(ngModel)]="password"></ion-input>
 
-    <ion-item>
-      <ion-input
-        type="number"
-        label="Âge"
-        labelPlacement="floating"
-        [(ngModel)]="age">
-      </ion-input>
-    </ion-item>
+      @if (errorMessage) {
+        <div class="error">{{ errorMessage }}</div>
+      }
+      @if (successMessage) {
+        <div class="success">{{ successMessage }}</div>
+      }
 
-    <ion-item>
-      <ion-input
-        type="email"
-        label="Adresse e-mail"
-        labelPlacement="floating"
-        [(ngModel)]="email">
-      </ion-input>
-    </ion-item>
+      <ion-button expand="block" type="button" class="cta" [disabled]="isLoading" (click)="register()">
+        {{ isLoading ? 'Création en cours...' : 'Créer mon compte' }}
+      </ion-button>
 
-    <ion-item>
-      <ion-input
-        type="password"
-        label="Mot de passe"
-        labelPlacement="floating"
-        [(ngModel)]="password">
-      </ion-input>
-    </ion-item>
-
-    @if (errorMessage) {
-      <ion-text color="danger">
-        <p>{{ errorMessage }}</p>
-      </ion-text>
-    }
-
-    @if (successMessage) {
-      <ion-text color="success">
-        <p>{{ successMessage }}</p>
-      </ion-text>
-    }
-
-    <ion-button
-      expand="block"
-      type="button"
-      [disabled]="isLoading"
-      (click)="register()">
-
-      {{ isLoading ? 'Création en cours...' : 'Créer mon compte' }}
-
-    </ion-button>
-
+      <p class="switch">
+        Déjà inscrit ?
+        <a routerLink="/login">Se connecter</a>
+      </p>
+    </div>
   </div>
 </ion-content>

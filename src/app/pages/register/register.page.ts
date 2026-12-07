@@ -1,15 +1,11 @@
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToastController,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
   IonContent,
-  IonItem,
   IonInput,
   IonButton,
-  IonText,
  } from '@ionic/angular';
 
 
@@ -21,21 +17,18 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./register.page.scss'],
   standalone: true,
   imports: [
+    RouterLink,
     CommonModule,
     FormsModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
-    IonItem,
     IonInput,
     IonButton,
-    IonText
   ]
 })
 export class RegisterPage {
   private readonly authService = inject(AuthService);
   private toastController = inject(ToastController);
+  private readonly router = inject(Router);
 
   firstName = '';
   lastName = '';
@@ -77,6 +70,7 @@ export class RegisterPage {
 
       this.successMessage = 'Compte créé avec succès !';
       await this.showToast('Bienvenue sur MovieMatch ! 🎬', 'success');
+      await this.router.navigate(['/profile']);
     } catch (error: any) {
         console.error('FIREBASE ERROR:', error);
         console.error('ERROR CODE:', error.code);

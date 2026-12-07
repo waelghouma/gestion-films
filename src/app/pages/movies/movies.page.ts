@@ -1,16 +1,12 @@
+import { AppNavComponent } from '../../shared/app-nav.component';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import {
-  IonHeader,
+  IonHeader, IonSpinner,
   IonToolbar,
   IonTitle,
   IonContent,
-  IonCard,
-  IonCardContent,
   IonButton,
-  IonButtons,
-  IonText,
   ToastController,
 } from '@ionic/angular';
 
@@ -25,17 +21,14 @@ import { Movie } from '../../models/movie.model';
   styleUrls: ['./movies.page.scss'],
   standalone: true,
   imports: [
+    AppNavComponent,
+    IonSpinner,
     CommonModule,
-    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,
     IonContent,
-    IonCard,
-    IonCardContent,
     IonButton,
-    IonButtons,
-    IonText,
   ],
 })
 export class MoviesPage implements OnInit {

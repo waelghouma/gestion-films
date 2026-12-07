@@ -1,31 +1,23 @@
+@use '../../shared/tokens' as *;
 
-.login-container {
-  max-width: 450px;
-  margin: 60px auto;
-  text-align: center;
-}
+@include page;
+@include field;
 
-h1 {
-  font-size: 28px;
-  font-weight: bold;
+.auth {
+  position: relative; min-height: 100%; display: grid; place-items: center; padding: 24px 0; @include glow;
 }
-
-p {
-  color: #777;
-  margin-bottom: 25px;
+.auth-card {
+  @include panel; position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 32px 26px; text-align: center;
+  backdrop-filter: blur(14px);
 }
-
-ion-item {
-  margin-bottom: 15px;
-  --border-radius: 10px;
+.logo {
+  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center;
+  font-size: 30px; background: $gradient; box-shadow: 0 10px 30px rgba(124, 92, 255, 0.45);
 }
-
-ion-button {
-  margin-top: 25px;
-  height: 48px;
-  --border-radius: 10px;
-}
-
-.register-link {
-  margin-top: 25px;
-}
+h1 { margin: 0 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em;
+  span { background: $gradient; -webkit-background-clip: text; background-clip: text; color: transparent; } }
+.tagline { margin: 0 0 26px; color: $text-dim; font-size: 14px; line-height: 1.5; }
+.error { margin: -2px 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; text-align: left;
+  color: $danger; background: rgba($danger, 0.1); border: 1px solid rgba($danger, 0.25); }
+.cta { @include primary-button; margin-top: 8px; }
+.switch { margin: 22px 0 0; font-size: 14px; color: $text-dim; a { color: #fff; font-weight: 700; text-decoration: none; margin-left: 4px; border-bottom: 2px solid $accent-b; } }
