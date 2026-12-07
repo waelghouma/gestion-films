@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>MovieMatch - Connexion</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="login-container">
+
+    <h1>Bon retour ! 🎬</h1>
+    <p>Connecte-toi pour retrouver tes films préférés.</p>
+
+    <ion-item>
+      <ion-input
+        type="email"
+        label="Adresse e-mail"
+        labelPlacement="floating"
+        [(ngModel)]="email">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="password"
+        label="Mot de passe"
+        labelPlacement="floating"
+        [(ngModel)]="password">
+      </ion-input>
+    </ion-item>
+
+    @if (errorMessage) {
+      <ion-text color="danger">
+        <p>{{ errorMessage }}</p>
+      </ion-text>
+    }
+
+    <ion-button
+      expand="block"
+      type="button"
+      [disabled]="isLoading"
+      (click)="login()">
+
+      {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+
+    </ion-button>
+
+    <p class="register-link">
+      Pas encore de compte ?
+      <a routerLink="/register">Créer un compte</a>
+    </p>
+
+  </div>
+
+</ion-content>
