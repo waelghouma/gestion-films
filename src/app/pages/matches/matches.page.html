@@ -1,0 +1,74 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>MovieMatch ❤️</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/movies">🎬</ion-button>
+      <ion-button routerLink="/favorites">❤️</ion-button>
+      <ion-button routerLink="/profile">👤</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-heading">
+    <h1>Your Movie Matches ❤️</h1>
+    <p>Discover people who share your movie taste!</p>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Finding your movie matches...</p>
+    </div>
+  }
+
+  @if (!isLoading && errorMessage) {
+    <div class="empty-state">
+      <p>{{ errorMessage }}</p>
+      <ion-button (click)="loadMatches()">
+        Try again
+      </ion-button>
+    </div>
+  }
+
+  @if (!isLoading && !errorMessage && matches.length === 0) {
+    <div class="empty-state">
+      <h2>🎬 No matches yet!</h2>
+      <p>
+        Add more movies to your favorites and invite your friends
+        to join MovieMatch.
+      </p>
+    </div>
+  }
+
+  @if (!isLoading && matches.length > 0) {
+    <h2>{{ matches.length }} compatible users found!</h2>
+
+    @for (match of matches; track match.userId) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>
+            {{ match.displayName }}
+          </ion-card-title>
+
+          <ion-badge color="success">
+            {{ match.score }}% compatible
+          </ion-badge>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <p>🎬 Favorite movies: {{ match.sharedMovies }}%</p>
+          <p>🎭 Genres: {{ match.sharedGenres }}%</p>
+          <p>⭐ Actors: {{ match.sharedActors }}%</p>
+          <p>📅 Release years: {{ match.yearSimilarity }}%</p>
+
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+
+</ion-content>
