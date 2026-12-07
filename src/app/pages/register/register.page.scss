@@ -1,0 +1,27 @@
+.register-container {
+  max-width: 450px;
+  margin: 35px auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+ion-item {
+  margin-bottom: 12px;
+  --border-radius: 10px;
+}
+
+ion-button {
+  margin-top: 25px;
+  --border-radius: 10px;
+  height: 48px;
+}
