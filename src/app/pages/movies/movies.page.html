@@ -1,0 +1,103 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>MovieMatch 🎬</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/favorites">
+        ❤️
+      </ion-button>
+
+      <ion-button routerLink="/profile">
+        👤
+      </ion-button>
+      <ion-button routerLink="/matches">
+        💕 Matches
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="page-heading">
+    <h1>Discover Movies</h1>
+    <p>Find your next favorite movie!</p>
+  </div>
+
+  @if (isLoading) {
+
+    <div class="message">
+      <p>Loading movies...</p>
+    </div>
+
+  } @else if (errorMessage) {
+
+    <div class="message">
+      <ion-text color="danger">
+        {{ errorMessage }}
+      </ion-text>
+
+      <ion-button (click)="loadMovies()">
+        Try again
+      </ion-button>
+    </div>
+
+  } @else if (movies.length === 0) {
+
+    <div class="message">
+      <p>No movies available yet.</p>
+    </div>
+
+  } @else {
+
+    <div class="movies-grid">
+
+      @for (movie of movies; track movie.id) {
+
+        <ion-card class="movie-card">
+
+          <img
+            [src]="movie.posterBase64"
+            [alt]="movie.title"
+            class="movie-poster"
+          />
+
+          <ion-card-content>
+
+            <h2>{{ movie.title }}</h2>
+
+            <p class="movie-info">
+              {{ movie.genre }} · {{ movie.releaseYear }}
+            </p>
+
+            <p class="movie-description">
+              {{ movie.description }}
+            </p>
+
+            <p class="movie-actors">
+              <strong>Actors:</strong>
+              {{ movie.actors.join(', ') }}
+            </p>
+
+            <ion-button
+              expand="block"
+              fill="outline"
+              size="small"
+              [color]="isFavorite(movie.id) ? 'danger' : 'primary'"
+              (click)="toggleFavorite(movie.id)">
+
+              {{ isFavorite(movie.id) ? '❤️ Remove favorite' : '🤍 Add favorite' }}
+
+            </ion-button>
+
+          </ion-card-content>
+
+        </ion-card>
+
+      }
+
+    </div>
+  }
+
+</ion-content>
