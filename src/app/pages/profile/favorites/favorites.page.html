@@ -1,0 +1,23 @@
+My Favorites ❤️ 🎬 👤 💕 Matches
+My Favorite Movies
+Your personal movie collection.
+
+@if (isLoading) {
+Loading your favorites...
+
+} @else if (errorMessage) {
+{{ errorMessage }} Try again
+} @else if (movies.length === 0) {
+💔
+No favorites yet
+Go to Discover Movies and add your first favorite!
+
+} @else {
+@for (movie of movies; track movie.id) { 
+{{ movie.title }}
+{{ movie.genre }} · {{ movie.releaseYear }}
+
+{{ movie.description }}
+
+❤️ Remove from favorites }
+}
