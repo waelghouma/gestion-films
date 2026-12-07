@@ -1,7 +1,9 @@
+
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink,Router } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
+
 import {
   IonHeader,
   IonToolbar,
@@ -10,13 +12,15 @@ import {
   IonItem,
   IonInput,
   IonButton,
-  IonText,
-  ToastController
+  IonText
 } from '@ionic/angular';
 
+import { ToastController } from '@ionic/angular';
+
+import { doc, getDoc } from 'firebase/firestore';
+
 import { AuthService } from '../../services/auth.service';
-
-
+import { FirebaseService } from '../../services/firebase.service';
 
 @Component({
   selector: 'app-login',
@@ -34,11 +38,12 @@ import { AuthService } from '../../services/auth.service';
     IonInput,
     IonButton,
     IonText,
-    RouterLink,
+    RouterLink
   ]
 })
 export class LoginPage {
   private readonly authService = inject(AuthService);
+  private readonly firebase = inject(FirebaseService);
   private readonly toastController = inject(ToastController);
   private readonly router = inject(Router);
 
@@ -59,28 +64,47 @@ export class LoginPage {
     try {
       this.isLoading = true;
 
-      await this.authService.login(
+      const user = await this.authService.login(
         this.email.trim(),
         this.password
       );
 
+      // Retrieve the user's role from Firestore
+      const userRef = doc(this.firebase.db, 'users', user.uid);
+      const userSnapshot = await getDoc(userRef);
+
+      if (!userSnapshot.exists()) {
+        throw new Error('User profile not found.');
+      }
+
+      const userData = userSnapshot.data();
+
       await this.showToast('Bienvenue sur MovieMatch ! 🎬', 'success');
-      await this.router.navigate(['/profile']);
+
+      // Redirect according to the user's role
+      if (userData['role'] === 'admin') {
+        await this.router.navigate(['/admin']);
+      } else {
+        await this.router.navigate(['/movies']);
+      }
 
     } catch (error: any) {
-        console.error('LOGIN ERROR:', error);
+      console.error('LOGIN ERROR:', error);
 
-        this.errorMessage =
-          error.code === 'auth/invalid-credential'
-            ? 'E-mail ou mot de passe incorrect.'
+      this.errorMessage =
+        error.code === 'auth/invalid-credential'
+          ? 'E-mail ou mot de passe incorrect.'
+          : error.message?.includes('deactivated')
+            ? error.message
             : 'Erreur de connexion. Veuillez réessayer.';
 
-        await this.showToast(this.errorMessage, 'danger');
-    }
-     finally {
+      await this.showToast(this.errorMessage, 'danger');
+
+    } finally {
       this.isLoading = false;
     }
   }
+
   async showToast(message: string, color: string): Promise<void> {
     const toast = await this.toastController.create({
       message,
