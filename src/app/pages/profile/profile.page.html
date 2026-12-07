@@ -1,25 +1,42 @@
 <ion-header>
   <ion-toolbar color="primary">
-    <ion-title>Mon profil</ion-title>
+    <ion-title>My Profile 👤</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/movies">
+        🎬
+      </ion-button>
+
+      <ion-button routerLink="/favorites">
+        ❤️
+      </ion-button>
+      <ion-button routerLink="/matches">
+  💕 Matches
+</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+
   <div class="profile-container">
+
     <h1>Mon profil 🎬</h1>
 
     @if (isLoading) {
-      <p>Chargement du profil...</p>
+      <p class="loading">Chargement du profil...</p>
     }
 
     @if (errorMessage) {
       <ion-text color="danger">
-        {{ errorMessage }}
+        <p>{{ errorMessage }}</p>
       </ion-text>
     }
 
-    @if (profile) {
+    @if (!isLoading && profile) {
+
       <ion-card>
+
         <ion-card-header>
           <ion-card-title>
             {{ profile.firstName }} {{ profile.lastName }}
@@ -27,16 +44,48 @@
         </ion-card-header>
 
         <ion-card-content>
-          <p><strong>Âge :</strong> {{ profile.age }} ans</p>
-          <p><strong>Email :</strong> {{ profile.email }}</p>
-          <p><strong>Rôle :</strong> {{ profile.role }}</p>
 
-          <ion-button expand="block" color="danger"
-            (click)="logout()">
+          <div class="photo-container">
+
+  @if (profile.photoBase64) {
+    <img
+      [src]="profile.photoBase64"
+      alt="Photo de profil"
+      class="profile-photo"
+    />
+  } @else {
+    <div class="photo-placeholder">👤</div>
+  }
+
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onPhotoSelected($event)"
+  />
+
+</div>
+
+          <div class="profile-info">
+            <p><strong>Prénom :</strong> {{ profile.firstName }}</p>
+            <p><strong>Nom :</strong> {{ profile.lastName }}</p>
+            <p><strong>Âge :</strong> {{ profile.age }} ans</p>
+            <p><strong>Email :</strong> {{ profile.email }}</p>
+          </div>
+
+          <ion-button
+            expand="block"
+            color="danger"
+            (click)="logout()"
+          >
             Se déconnecter
           </ion-button>
+
         </ion-card-content>
+
       </ion-card>
+
     }
+
   </div>
+
 </ion-content>
