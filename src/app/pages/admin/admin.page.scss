@@ -1,0 +1,77 @@
+
+.admin-container {
+  max-width: 600px;
+  margin: 15px auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--ion-color-medium);
+  margin-bottom: 25px;
+}
+
+ion-card {
+  border-radius: 16px;
+}
+
+ion-card-title {
+  font-size: 20px;
+}
+
+ion-item {
+  margin-bottom: 12px;
+  --border-radius: 8px;
+}
+
+.poster-section {
+  padding: 20px 5px;
+  text-align: center;
+}
+
+.poster-section h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.poster-preview,
+.poster-placeholder {
+  width: 180px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 10px auto 20px;
+}
+
+.poster-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--ion-color-light);
+  font-size: 45px;
+}
+
+.poster-placeholder p {
+  font-size: 13px;
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.help-text {
+  font-size: 12px;
+}
+
+ion-button {
+  margin-top: 20px;
+}

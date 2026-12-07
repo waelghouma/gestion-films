@@ -1,0 +1,241 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>MovieMatch Admin 🎬</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="admin-container">
+
+    <!-- ===================== -->
+    <!-- ADD MOVIE SECTION -->
+    <!-- ===================== -->
+
+    <h1>Ajouter un film</h1>
+
+    <p class="subtitle">
+      Complétez les informations du nouveau film.
+    </p>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Informations du film</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <ion-item>
+          <ion-input
+            label="Titre du film"
+            labelPlacement="stacked"
+            placeholder="Ex: Interstellar"
+            [(ngModel)]="title">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-textarea
+            label="Description"
+            labelPlacement="stacked"
+            placeholder="Description du film..."
+            [autoGrow]="true"
+            [(ngModel)]="description">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-select
+            label="Genre"
+            labelPlacement="stacked"
+            placeholder="Choisir un genre"
+            [(ngModel)]="genre">
+
+            <ion-select-option value="Action">Action</ion-select-option>
+            <ion-select-option value="Adventure">Adventure</ion-select-option>
+            <ion-select-option value="Comedy">Comedy</ion-select-option>
+            <ion-select-option value="Drama">Drama</ion-select-option>
+            <ion-select-option value="Horror">Horror</ion-select-option>
+            <ion-select-option value="Romance">Romance</ion-select-option>
+            <ion-select-option value="Science Fiction">Science Fiction</ion-select-option>
+            <ion-select-option value="Thriller">Thriller</ion-select-option>
+            <ion-select-option value="Animation">Animation</ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            type="number"
+            label="Année de sortie"
+            labelPlacement="stacked"
+            placeholder="Ex: 2014"
+            [(ngModel)]="releaseYear">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-textarea
+            label="Acteurs"
+            labelPlacement="stacked"
+            placeholder="Leonardo DiCaprio, Tom Hardy..."
+            [autoGrow]="true"
+            [(ngModel)]="actors">
+          </ion-textarea>
+        </ion-item>
+
+        <div class="poster-section">
+
+          <h2>Affiche du film</h2>
+
+          @if (posterPreview) {
+            <img
+              [src]="posterPreview"
+              alt="Aperçu de l'affiche"
+              class="poster-preview"
+            />
+          } @else {
+            <div class="poster-placeholder">
+              🎞️
+              <p>Aucune affiche sélectionnée</p>
+            </div>
+          }
+
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onPosterSelected($event)"
+          />
+
+          <ion-text color="medium">
+            <p class="help-text">
+              Image compressée automatiquement avant sauvegarde.
+            </p>
+          </ion-text>
+
+        </div>
+
+        <ion-button
+          expand="block"
+          (click)="addMovie()"
+          [disabled]="isLoading">
+
+          {{ isLoading ? 'Ajout en cours...' : 'Ajouter le film 🎬' }}
+
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+
+    <!-- ===================== -->
+    <!-- USER MANAGEMENT -->
+    <!-- ===================== -->
+
+    <div class="users-section">
+
+      <h1>Gestion des utilisateurs 👥</h1>
+
+      <p class="subtitle">
+        Consultez les comptes inscrits et gérez leur statut.
+      </p>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="loadUsers()"
+        [disabled]="isLoadingUsers">
+
+        Actualiser la liste
+
+      </ion-button>
+
+      @if (isLoadingUsers) {
+
+        <div class="loading-users">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Chargement des utilisateurs...</p>
+        </div>
+
+      } @else if (users.length === 0) {
+
+        <div class="empty-users">
+          <h2>Aucun utilisateur trouvé</h2>
+        </div>
+
+      } @else {
+
+        <h2>{{ users.length }} utilisateur(s) inscrit(s)</h2>
+
+        @for (user of users; track user.uid) {
+
+          <ion-card class="user-card">
+
+            <ion-card-header>
+
+              <ion-card-title>
+                {{ user.firstName }} {{ user.lastName }}
+              </ion-card-title>
+
+              @if (user.isActive) {
+                <ion-badge color="success">
+                  Actif
+                </ion-badge>
+              } @else {
+                <ion-badge color="danger">
+                  Inactif
+                </ion-badge>
+              }
+
+            </ion-card-header>
+
+            <ion-card-content>
+
+              <p>
+                <strong>Email :</strong>
+                {{ user.email }}
+              </p>
+
+              <p>
+                <strong>Âge :</strong>
+                {{ user.age }} ans
+              </p>
+
+              <p>
+                <strong>Rôle :</strong>
+                {{ user.role }}
+              </p>
+
+              @if (user.uid === currentUserId) {
+
+                <ion-badge color="primary">
+                  Votre compte administrateur
+                </ion-badge>
+
+              } @else {
+
+                <ion-button
+                  expand="block"
+                  [color]="user.isActive ? 'danger' : 'success'"
+                  (click)="toggleUserStatus(user)">
+
+                  {{ user.isActive ? 'Désactiver le compte' : 'Réactiver le compte' }}
+
+                </ion-button>
+
+              }
+
+            </ion-card-content>
+
+          </ion-card>
+
+        }
+
+      }
+
+    </div>
+
+  </div>
+
+</ion-content>
