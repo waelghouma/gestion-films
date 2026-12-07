@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { RouterLink,Router } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
@@ -34,12 +34,13 @@ import { AuthService } from '../../services/auth.service';
     IonInput,
     IonButton,
     IonText,
-    RouterLink
+    RouterLink,
   ]
 })
 export class LoginPage {
   private readonly authService = inject(AuthService);
   private readonly toastController = inject(ToastController);
+  private readonly router = inject(Router);
 
   email = '';
   password = '';
@@ -63,8 +64,8 @@ export class LoginPage {
         this.password
       );
 
-      console.log('Connexion réussie !');
       await this.showToast('Bienvenue sur MovieMatch ! 🎬', 'success');
+      await this.router.navigate(['/profile']);
 
     } catch (error: any) {
         console.error('LOGIN ERROR:', error);
