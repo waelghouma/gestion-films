@@ -1,7 +1,7 @@
-
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import {
   IonHeader,
@@ -14,7 +14,8 @@ import {
   IonSelectOption,
   IonButton,
   IonBadge,
-  IonSpinner
+  IonSpinner,
+  IonButtons
 } from '@ionic/angular';
 
 import { ToastController } from '@ionic/angular';
@@ -44,11 +45,14 @@ import { AuthService } from '../../services/auth.service';
     IonSelectOption,
     IonButton,
     IonBadge,
-    IonSpinner
+    IonSpinner,
+    RouterLink,
+    IonButtons
   ]
 })
 export class AdminPage implements OnInit {
 
+  // Njibou les services elli bech nest7a9ouhom fel page
   private movieService = inject(MovieService);
   private adminUserService = inject(AdminUserService);
   private authService = inject(AuthService);
@@ -56,174 +60,189 @@ export class AdminPage implements OnInit {
   private cdr = inject(ChangeDetectorRef);
   private ngZone = inject(NgZone);
 
-  // Movie form
+  // Les champs mta3 formulaire ajout film
   title = '';
   description = '';
   genre = '';
   releaseYear: number | null = null;
   actors = '';
 
+  // Base64 mta3 l'affiche w preview mte3ha
   posterBase64 = '';
   posterPreview = '';
 
+  // Flag bech na3rfou wa9tech ysir l'ajout mta3 l'film
   isLoading = false;
 
-  // User management
+  // Partie gestion des utilisateurs
   users: AdminUser[] = [];
   currentUserId = '';
   isLoadingUsers = false;
 
-  
-async ngOnInit(): Promise<void> {
-  const user = await this.authService.waitForAuth();
+  // Tétlansa awel ma t7el el page
+  async ngOnInit(): Promise<void> {
+    // Nestannaw l'authentification bech tethabbat
+    const user = await this.authService.waitForAuth();
 
-  if (!user) {
-    console.log('No user is logged in.');
-    return;
+    if (!user) {
+      console.log('Ma famma 7ad connecté.');
+      return;
+    }
+
+    console.log('CURRENT USER UID:', user.uid);
+    console.log('CURRENT USER EMAIL:', user.email);
+
+    this.currentUserId = user.uid;
+
+    // Nchargiw liste des utilisateurs
+    await this.loadUsers();
   }
-
-  console.log('CURRENT USER UID:', user.uid);
-  console.log('CURRENT USER EMAIL:', user.email);
-
-  this.currentUserId = user.uid;
-
-  await this.loadUsers();
-}
 
   // =========================
-  // USER MANAGEMENT
+  // GESTION DES UTILISATEURS
   // =========================
 
-  
-async loadUsers(): Promise<void> {
-  console.log('Starting users loading...');
+  // Njibou kol les utilisateurs mel service
+  async loadUsers(): Promise<void> {
+    console.log('Bdiné nchargiw fel utilisateurs...');
 
-  this.isLoadingUsers = true;
+    this.isLoadingUsers = true;
 
-  try {
-    const result = await this.adminUserService.getAllUsers();
+    try {
+      const result = await this.adminUserService.getAllUsers();
 
-    console.log('Users received:', result);
+      console.log('Les utilisateurs elli wslou:', result);
 
-    this.users = result;
+      this.users = result;
 
-  } catch (error) {
-    console.error('LOAD USERS ERROR:', error);
+    } catch (error) {
+      console.error('LOAD USERS ERROR:', error);
 
-    await this.showToast(
-      'Impossible de charger les utilisateurs.',
-      'danger'
-    );
-
-  } finally {
-    this.isLoadingUsers = false;
-    this.cdr.detectChanges();
-    console.log('Users loading finished.');
-  }
-}
-
-
-  
-async toggleUserStatus(user: AdminUser): Promise<void> {
-
-  if (user.uid === this.currentUserId) {
-    await this.showToast(
-      'You cannot deactivate your own account.',
-      'warning'
-    );
-    return;
-  }
-
-  const newStatus = !user.isActive;
-
-  try {
-    await this.adminUserService.updateUserStatus(
-      user.uid,
-      newStatus
-    );
-
-    user.isActive = newStatus;
-
-    await this.showToast(
-      newStatus
-        ? 'User account activated successfully.'
-        : 'User account deactivated successfully.',
-      'success'
-    );
-
-  } catch (error: unknown) {
-
-    console.error('USER STATUS ERROR:', error);
-
-    const message = error instanceof Error
-      ? error.message
-      : 'An unexpected error occurred.';
-
-    await this.showToast(
-      'Unable to update user status: ' + message,
-      'danger'
-    );
-  }
-}
-
-
-  // =========================
-  // MOVIE POSTER
-  // =========================
-
-  async onPosterSelected(event: Event): Promise<void> {
-  const input = event.target as HTMLInputElement;
-  const file = input.files?.[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith('image/')) {
-    await this.showToast('Veuillez choisir une image.', 'warning');
-    input.value = '';
-    return;
-  }
-
-  if (file.size > 10 * 1024 * 1024) {
-    await this.showToast(
-      'Image trop volumineuse (10 Mo maximum).',
-      'warning'
-    );
-    input.value = '';
-    return;
-  }
-
-  try {
-    const compressedImage = await this.compressImage(file);
-
-    if (compressedImage.length > 350000) {
       await this.showToast(
-        'Image trop volumineuse après compression. Choisissez une autre image.',
+        'Impossible de charger les utilisateurs.',
+        'danger'
+      );
+
+    } finally {
+      // Nsakrou l'spinner w na3mlou refresh lel vue
+      this.isLoadingUsers = false;
+      this.cdr.detectChanges();
+      console.log('Kammalna chargemenet l\'utilisateurs.');
+    }
+  }
+
+  // Nbadlou statut mta3 compte utilisateur (actif / désactivé)
+  async toggleUserStatus(user: AdminUser): Promise<void> {
+    // Ma ynajjamch l'admin ydésactivi compte mte3ou howa bidou
+    if (user.uid === this.currentUserId) {
+      await this.showToast(
+        'You cannot deactivate your own account.',
+        'warning'
+      );
+      return;
+    }
+
+    const newStatus = !user.isActive;
+
+    try {
+      await this.adminUserService.updateUserStatus(
+        user.uid,
+        newStatus
+      );
+
+      // Nbadlou l'état fel UI fi sa3etha dakhel ngZone
+      this.ngZone.run(() => {
+        user.isActive = newStatus;
+        this.cdr.detectChanges();
+      });
+
+      await this.showToast(
+        newStatus
+          ? 'User account activated successfully.'
+          : 'User account deactivated successfully.',
+        'success'
+      );
+
+    } catch (error: unknown) {
+      console.error('USER STATUS ERROR:', error);
+
+      const message = error instanceof Error
+        ? error.message
+        : 'An unexpected error occurred.';
+
+      await this.showToast(
+        'Unable to update user status: ' + message,
+        'danger'
+      );
+    }
+  }
+
+  // =========================
+  // AFFICHE DU FILM (POSTER)
+  // =========================
+
+  // Tétlansa ki l'user yekhtar taswira lel affiche
+  async onPosterSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    // Kan ma fama 7atta fichier mkhtar, nkhroujou
+    if (!file) return;
+
+    // Nthabtou elli l'fichier howa taswira
+    if (!file.type.startsWith('image/')) {
+      await this.showToast('Veuillez choisir une image.', 'warning');
+      input.value = '';
+      return;
+    }
+
+    // Nthabtou elli taille mta3ha fatetch 10 Mo
+    if (file.size > 10 * 1024 * 1024) {
+      await this.showToast(
+        'Image trop volumineuse (10 Mo maximum).',
         'warning'
       );
       input.value = '';
       return;
     }
 
-    this.ngZone.run(() => {
-      this.posterBase64 = compressedImage;
-      this.posterPreview = compressedImage;
-      this.cdr.detectChanges();
-    });
+    try {
+      // Ncompriw l'image bech ma tkounch th9ila
+      const compressedImage = await this.compressImage(file);
 
-    await this.showToast('Affiche sélectionnée !', 'success');
+      // Nthabtou elli taille ba3d compression ma fatetch 350000 caractères
+      if (compressedImage.length > 350000) {
+        await this.showToast(
+          'Image trop volumineuse après compression. Choisissez une autre image.',
+          'warning'
+        );
+        input.value = '';
+        return;
+      }
 
-  } catch (error) {
-    console.error('POSTER ERROR:', error);
+      // Nkhazzinou l'image w nbadlou l'affichage
+      this.ngZone.run(() => {
+        this.posterBase64 = compressedImage;
+        this.posterPreview = compressedImage;
+        this.cdr.detectChanges();
+      });
 
-    await this.showToast(
-      'Impossible de traiter cette image.',
-      'danger'
-    );
+      await this.showToast('Affiche sélectionnée !', 'success');
+
+    } catch (error) {
+      console.error('POSTER ERROR:', error);
+
+      await this.showToast(
+        'Impossible de traiter cette image.',
+        'danger'
+      );
+    }
   }
-}
 
+  // Fonction privée tcompri l'image w t7awwelha l'base64 JPEG
   private async compressImage(file: File): Promise<string> {
 
+    // Na9raw l'fichier kima Data URL
     const originalDataUrl = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
 
@@ -233,6 +252,7 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
       reader.readAsDataURL(file);
     });
 
+    // Nchargiw l'image fel objet HTMLImageElement bech na3rfou dimensions mte3ha
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const img = new Image();
 
@@ -244,11 +264,13 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
 
     const maxDimension = 600;
 
+    // Na7sbou ratio bech ma tetdéformach l'image
     const scale = Math.min(
       1,
       maxDimension / Math.max(image.width, image.height)
     );
 
+    // Nasta3mlou canvas bech nbadlou l'dimensions w ncompriw
     const canvas = document.createElement('canvas');
 
     canvas.width = Math.round(image.width * scale);
@@ -268,6 +290,7 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
       canvas.height
     );
 
+    // Njarbou qualité men 0.75 lel 0.35 7atta twalli taille mta3ha ma9boula
     for (let quality = 0.75; quality >= 0.35; quality -= 0.1) {
 
       const result = canvas.toDataURL('image/jpeg', quality);
@@ -281,11 +304,13 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
   }
 
   // =========================
-  // ADD MOVIE
+  // AJOUTER UN FILM
   // =========================
 
+  // Nthabtou mel données w nzidou l'film fel base
   async addMovie(): Promise<void> {
 
+    // Nthabtou elli kol les champs ma3mrines w l'affiche mawjouda
     if (
       !this.title.trim() ||
       !this.description.trim() ||
@@ -301,6 +326,7 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
       return;
     }
 
+    // Nthabtou elli l'année mta3 l'film ma9boula
     if (
       !Number.isInteger(this.releaseYear) ||
       this.releaseYear < 1888 ||
@@ -313,6 +339,7 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
     try {
       this.isLoading = true;
 
+      // Nab3thou l'film lel MovieService bech yetzadd
       await this.movieService.addMovie({
         title: this.title.trim(),
         description: this.description.trim(),
@@ -330,6 +357,7 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
         'success'
       );
 
+      // Nfarrghou l'formulaire ba3d ma ytzadd l'film
       this.resetForm();
 
     } catch (error) {
@@ -345,31 +373,33 @@ async toggleUserStatus(user: AdminUser): Promise<void> {
     }
   }
 
+  // Nfarrghou les champs mta3 l'formulaire w l'input mta3 l'affiche
   resetForm(): void {
-  this.title = '';
-  this.description = '';
-  this.genre = '';
-  this.releaseYear = null;
-  this.actors = '';
+    this.title = '';
+    this.description = '';
+    this.genre = '';
+    this.releaseYear = null;
+    this.actors = '';
 
-  this.posterBase64 = '';
-  this.posterPreview = '';
+    this.posterBase64 = '';
+    this.posterPreview = '';
 
-  const posterInput = document.getElementById(
-    'posterInput'
-  ) as HTMLInputElement | null;
+    const posterInput = document.getElementById(
+      'posterInput'
+    ) as HTMLInputElement | null;
 
-  if (posterInput) {
-    posterInput.value = '';
+    if (posterInput) {
+      posterInput.value = '';
+    }
+
+    this.cdr.detectChanges();
   }
 
-  this.cdr.detectChanges();
-}
-
   // =========================
-  // TOAST
+  // TOAST (NOTIFICATION)
   // =========================
 
+  // Fonction mouchtarka bech ntall3ou message toast fel fou9
   async showToast(message: string, color: string): Promise<void> {
 
     const toast = await this.toastController.create({

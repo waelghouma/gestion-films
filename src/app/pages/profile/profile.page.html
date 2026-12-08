@@ -1,56 +1,116 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title class="brand">Movie<span>Match</span></ion-title>
+    <ion-title class="brand">
+      Movie<span>Match</span>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
+
   <div class="page">
+
     <div class="page-heading">
       <h1>Profile</h1>
-      <p>Your account and photo.</p>
+      <p>Votre profile</p>
     </div>
 
     @if (isLoading) {
-      <div class="state"><p>Chargement du profil...</p></div>
+      <div class="state">
+        <p>Chargement du profil...</p>
+      </div>
     }
 
     @if (errorMessage) {
-      <div class="error">{{ errorMessage }}</div>
+      <div class="error">
+        {{ errorMessage }}
+      </div>
     }
 
     @if (!isLoading && profile) {
+
       <section class="profile-card">
+
         <div class="cover"></div>
 
         <label class="avatar-wrap" title="Changer la photo">
+
           @if (profile.photoBase64) {
-            <img [src]="profile.photoBase64" alt="Photo de profil" class="profile-photo" />
+            <img
+              [src]="profile.photoBase64"
+              alt="Photo de profil"
+              class="profile-photo"
+            />
           } @else {
-            <div class="photo-placeholder">{{ profile.firstName.charAt(0).toUpperCase() }}</div>
+            <div class="photo-placeholder">
+              {{ profile.firstName.charAt(0).toUpperCase() }}
+            </div>
           }
+
           <span class="edit-badge">
-            <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            <svg viewBox="0 0 24 24">
+              <path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/>
+              <circle cx="12" cy="13" r="3.2"/>
+            </svg>
           </span>
-          <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
+
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onPhotoSelected($event)"
+            hidden
+          />
+
         </label>
 
-        <h2 class="name">{{ profile.firstName }} {{ profile.lastName }}</h2>
-        <p class="email">{{ profile.email }}</p>
+        <h2 class="name">
+          {{ profile.firstName }} {{ profile.lastName }}
+        </h2>
+
+        <p class="email">
+          {{ profile.email }}
+        </p>
 
         <dl class="info">
-          <div><dt>Prénom</dt><dd>{{ profile.firstName }}</dd></div>
-          <div><dt>Nom</dt><dd>{{ profile.lastName }}</dd></div>
-          <div><dt>Âge</dt><dd>{{ profile.age }} ans</dd></div>
-          <div><dt>Email</dt><dd>{{ profile.email }}</dd></div>
+
+          <div>
+            <dt>Prénom</dt>
+            <dd>{{ profile.firstName }}</dd>
+          </div>
+
+          <div>
+            <dt>Nom</dt>
+            <dd>{{ profile.lastName }}</dd>
+          </div>
+
+          <div>
+            <dt>Âge</dt>
+            <dd>{{ profile.age }} ans</dd>
+          </div>
+
+          <div>
+            <dt>Email</dt>
+            <dd>{{ profile.email }}</dd>
+          </div>
+
         </dl>
 
-        <ion-button expand="block" class="logout" fill="outline" (click)="logout()">
+        <ion-button
+          expand="block"
+          class="logout"
+          fill="outline"
+          (click)="logout()"
+        >
           Se déconnecter
         </ion-button>
+
       </section>
     }
+
   </div>
+
 </ion-content>
 
-<app-nav />
+@if (currentUserRole !== 'admin') {
+  <app-nav />
+}
